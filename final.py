@@ -102,7 +102,7 @@ class AnalogToolboxWindow(QMainWindow):
         toolbar.setStyleSheet("QToolBar { border: none; background: transparent; }")
         self.addToolBar(toolbar)
 
-        # Add the 3 main file loading buttons
+        # Add the 3 main file loading buttons.
         upload_action = QAction(QIcon("icon.png"), "Load CSV", self)
         upload_action.triggered.connect(self.load_csv_clicked)
         toolbar.addAction(upload_action)
@@ -307,11 +307,11 @@ class AnalogToolboxWindow(QMainWindow):
                 self.update_spinner_ranges()
 
                 filename = os.path.basename(file_path)
-                self.status_label.setText(f"<b>✅ Loaded CSV:</b> {filename}")
+                self.status_label.setText(f"<b>Loaded CSV:</b> {filename}")
                 self.status_label.setStyleSheet("color: #81C995;")
                 self.generate_plot()
             except Exception as e:
-                self.status_label.setText(f"<b>❌ Error loading CSV</b>")
+                self.status_label.setText(f"<b>Error loading CSV</b>")
                 self.status_label.setStyleSheet("color: #F28B82;")
                 print(f"Failed to load CSV file: {e}")
 
@@ -383,7 +383,7 @@ class AnalogToolboxWindow(QMainWindow):
                 self.yaxis_combo.blockSignals(False)
 
                 filename = os.path.basename(file_path)
-                self.status_label.setText(f"<b>✅ Loaded MAT:</b> {filename}")
+                self.status_label.setText(f"<b>Loaded MAT:</b> {filename}")
                 self.status_label.setStyleSheet("color: #81C995;") 
                 self.update_spinner_ranges()
                 
@@ -391,7 +391,7 @@ class AnalogToolboxWindow(QMainWindow):
                 self.generate_plot()
                 
             except Exception as e:
-                self.status_label.setText(f"<b>❌ Error loading file</b>")
+                self.status_label.setText(f"<b>Error loading file</b>")
                 self.status_label.setStyleSheet("color: #F28B82;") 
                 print(f"Failed to load MAT file: {e}")
 
@@ -400,7 +400,7 @@ class AnalogToolboxWindow(QMainWindow):
         file_path, _ = QFileDialog.getOpenFileName(self, "Open Lookup Table", current_dir, "Lookup Tables (*.lut *.txt *.csv);;All Files (*)")
         if file_path:
             filename = os.path.basename(file_path)
-            self.status_label.setText(f"<b>✅ Loaded LUT:</b> {filename}")
+            self.status_label.setText(f"<b>Loaded LUT:</b> {filename}")
             self.status_label.setStyleSheet("color: #81C995;")
 
     # ==========================================
@@ -422,7 +422,7 @@ class AnalogToolboxWindow(QMainWindow):
                     self.plot_data_source, x_var_name, y_var_name, sweep_var, fixed_values
                 )
                 self.draw_plot(x_data, y_data, x_var_name, y_var_name)
-                self.status_label.setText(f"<b>✅ CSV Plot Generated!</b>")
+                self.status_label.setText(f"<b>CSV Plot Generated!</b>")
                 self.status_label.setStyleSheet("color: #81C995;")
                 return
 
@@ -430,12 +430,12 @@ class AnalogToolboxWindow(QMainWindow):
                 self.plot_data_source, x_var_name, y_var_name, sweep_var, fixed_values
             )
             self.draw_plot(x_data, y_data, x_var_name, y_var_name)
-            self.status_label.setText(f"<b>✅ Clean Plot Generated!</b>")
+            self.status_label.setText(f"<b>Clean Plot Generated!</b>")
             self.status_label.setStyleSheet("color: #81C995;")
             
         except Exception as e:
             print(f"Plotting crash: {e}")
-            self.status_label.setText("<b>❌ Slicing error! Check terminal.</b>")
+            self.status_label.setText("<b>Slicing error! Check terminal.</b>")
             self.status_label.setStyleSheet("color: #F28B82;")
 
     def get_fixed_values(self):
