@@ -1,4 +1,4 @@
-# Analog Designer's Toolbox
+# Prototype
 
 A small PyQt5 desktop app for exploring and plotting transistor **gm/ID** data from CSV and MATLAB (`.mat`) files. It supports configurable sweep variables, fixed device parameters, linear/log scales, and light/dark themes.
 
@@ -16,4 +16,3 @@ Load a supported data file from the toolbar, then choose the sweep, axes, scales
 - [KrakenCodes2](https://github.com/KrakenCodes2)
 - [Itismeusee1235](https://github.com/Itismeusee1235)
 - gm/ID methodology reference: [Positive Feedback](https://positivefb.com/gm-id-methodology/)
-
