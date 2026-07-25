@@ -5,7 +5,7 @@ A small PyQt5 desktop app for exploring and plotting transistor **gm/ID** data f
 ## Run
 
 ```bash
-pip install PyQt5 pyqtdarktheme matplotlib numpy scipy
+pip install -r requirements.txt
 python final.py
 ```
 
